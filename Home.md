@@ -1,6 +1,6 @@
 # Telefrag Wiki
 **Topics are listed in the order that we suggest you read them.**
-### [Telefrag.Common](Common)
+### **Telefrag.Common**
 Provides common functions, features, and services common to all aspects of Telegram (API-agnostic constructs)
 * Text
 * Context
@@ -15,7 +15,7 @@ Provides common functions, features, and services common to all aspects of Teleg
 * Logging
 * Plugins
 
-### [Telefrag.Bots](Bots)
+### **Telefrag.Bots**
 Provides basic Bot API interaction
 * Bot
 * Connection
