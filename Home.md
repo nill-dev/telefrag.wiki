@@ -7,6 +7,7 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Activities](Activities)
 * [Events](Events)
 * [Arguments](Arguments)
+* [MessageBuilder](MessageBuilder)
 * Extension Methods
 * Collections
 * Dependency Injection
