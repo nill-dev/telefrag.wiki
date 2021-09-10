@@ -8,8 +8,8 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Events](Events)
 * [Arguments](Arguments)
 * [MessageBuilder](MessageBuilder)
-* Extension Methods
-* Collections
+* [Extension Methods](ExtensionMethods)
+* [Collections](Collections)
 * Dependency Injection
 * JSON
 * Locking
