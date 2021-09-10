@@ -1,5 +1,5 @@
 
-Telegram internally stores message formatting as plain text plus several entities that describe bold, underline, hyperlinks, etc., but the various Telegram APIs accept text in several forms.  
+Telegram internally stores message formatted as plain text plus several entities that describe bold, underline, hyperlinks, etc., but the various Telegram APIs accept text in several forms.  
 
 Often times bugs occur when strings are not properly escaped and are parsed by Telegram as Markdown or HTML when they are in fact plan text;  Telegram will refuse messages with invalid markup, such as an unescaped '<' or '&' character.
 
