@@ -6,7 +6,7 @@ Let's take this example input provided by a user:
 ``` csharp
 var a = new Arguments("/kick @bob 40 Go Away");
 ```
-,  here are some example evaluations and their results:
+Here are some example evaluations and their results:
 | Expression | Type | Example Result |
 |--|--|--|
 | `a[0]` | Argument | `"/kick"` |
