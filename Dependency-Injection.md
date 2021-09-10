@@ -19,8 +19,10 @@ Longer-term or more broadly used services would typically be registered at the  
 ### Resolving Services
 See the [Unity Documentation](http://unitycontainer.org/articles/introduction.html) for information on resolving and registering services.   Typically you'd access service containers at:
 * `Bot.Services`, `Client.Services`, etc... -- pretty much any `IServiceNode.Services`
-* `Context.Services`
-* `App.`
+* `Context.Services` -- context-specific services
+
+These containers all roll up,  so if a services isn't found registered on the Bot,  the Sender Root is checked, then the App Root,  and then finally `null` would be returned.
+
 ``` csharp
 var mailer = Bot.Services.Resolve<SmtpGateway>();
 ```
