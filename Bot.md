@@ -72,10 +72,10 @@ await bot.Methods.BanChatMember(chat, spammer);
 #### Low Level
 If you need more control,  have existing logic,  or want to call a new or experimental method that Telefrag doesn't have a function defined for,  you can use a number of low level methods on the [BotConnection](BotConnection) class:
 ``` csharp
-var msg = bot.Connection.Method<Message>("sendMessage", o => {
+var msg = bot.Connection.Method<Message>(o => {
        o.text = "hello world",
        o.chat_id = -1029838094,
        o.disable_notifications = true
-   }, "POST");
+   }, "sendMessage");
 );
 ```
