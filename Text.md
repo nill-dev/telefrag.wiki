@@ -3,7 +3,7 @@ Telegram internally stores message formatted as plain text plus several entities
 
 Often times bugs occur when strings are not properly escaped and are parsed by Telegram as Markdown or HTML when they are in fact plan text;  Telegram will refuse messages with invalid markup, such as an unescaped '<' or '&' character and everything may be working fine in your own testing until some random person in some random chat manages to say something that provokes the bug.
 
-Because of this Telefrag offers a strongly-typed mechanism to address text.   The following options can be used anyplace a method or property accepts the `TelegramText` type.
+Because of this, Telefrag offers a strongly-typed mechanism to address text formatting metadata.  The following options can be used anyplace a method or property accepts the `TelegramText` type.
 
 | Parse Mode | Type | C# Usage |
 |--|--|--|
