@@ -22,7 +22,7 @@ public async Task UpdateReceived(Context c, Update u)
      u.Message.SendMessage((Markdown)"Let's get **freaky**");
 }
 ```
-This works because you can implicitly cast a `string` to any of these formatting types.   You can also explicitly instantiate one if you wanted:
+This works because you can implicitly and explicitly cast a `string` to any of these formatting types.   You can also explicitly instantiate one if you wanted:
 ``` csharp
 var html = new HTML("<b>Access Denied</b>");
 u.Message.SendMessage(html);
