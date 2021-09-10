@@ -8,13 +8,13 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Events](Events)
 * [Arguments](Arguments)
 * [MessageBuilder](MessageBuilder)
-* [Extension Methods](ExtensionMethods)
+* [Extension Methods](Extension Methods)
 * [Collections](Collections)
-* Dependency Injection
-* JSON
-* Locking
-* Logging
-* Plugins
+* [Dependency Injection](Dependency Injection)
+* [JSON](JSON)
+* [Locking](Locking)
+* [Logging](Logging)
+* [Plugins](Plugins)
 
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
