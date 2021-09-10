@@ -17,7 +17,7 @@ Here is an example:
 ``` csharp
 public async Task UpdateReceived(Context c, Update u) 
 {
-     u.Message.Reply("(HTML)<b>Access denied</b>");
+     u.Message.Reply((HTML)"<b>Access denied</b>");
      // or
      u.Message.SendMessage((Markdown)"Let's get **freaky**");
 }
