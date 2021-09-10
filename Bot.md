@@ -1,4 +1,4 @@
-The **Bot** class is a base class for providing low level Bot API functionality.  Its usage and lifecycle is what you'd expect -- `new` one up, give it some settings, hook up some event handlers, and call some methods.   Alternatively you can inherit from `Bot` and override a number of virtual methods to achieve the same results without event wireup.
+The **Bot** class is a base class for providing low level Bot API functionality.  Its usage and lifecycle is what you'd expect -- `new` one up, give it some settings, hook up some event handlers, and call some methods.   Alternatively you can inherit from `Bot` and override a number of virtual methods in the derived class to achieve the same results without any event wire-up.
 
 ### Hello World Example
 Let's start out really basic:
