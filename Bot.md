@@ -1,3 +1,4 @@
+
 The **Bot** class is a base class for providing low level Bot API functionality.  Its usage and lifecycle is what you'd expect -- `new` one up, give it some settings, hook up some event handlers, and call some methods.   Alternatively you can inherit from `Bot` and override a number of virtual methods in the derived class to achieve the same results without any event wire-up.
 
 ### Hello World Example
@@ -79,3 +80,54 @@ var msg = bot.Connection.Method<Message>(o => {
    }, "sendMessage");
 );
 ```
+### Handling Events
+Events are exposed via the [Events](BotEvents) property.   Here's an example of capturing the event that fires when the bot initially connects and obtains its own identity.
+``` csharp
+bot.Events.BotIdentityObtained.Subscribe(handler);
+
+void Handler(Context c, BotIdentityObtainedEventArgs e)
+{
+    Console.WriteLine($"My bot's username is:  {e.Identity.username}");
+    Console.WriteLine($"My bot's ID is:  {e.Identity.id}");
+}
+```
+### Constructors
+| Method Signature | Remarks
+|--|:--
+|`Bot(string id)` | Creates a Bot
+|`Bot(string id, IBotParent parent)` | Creates a Bot within a specific parent container
+|`Bot(string id, string apiKey, IBotParent parent)` | Creates a Bot and sets the ApiKey (`Bot.Options.ApiKey`)
+|`Bot(string id, BotOptions options, IBotParent parent)` | Creates a Bot and uses the supplied `BotOptions` (which includes API Key)
+|`Bot(string id, IConfiguration config)` | Creates a Bot and attempts to read the options from the `IConfiguration` provided.   
+
+#### Constructing a Bot using IConfiguration
+You can store the values for the settings in `BotOptions` in a any configuration store that implements  `IConfiguration`, such as **appsettings.json**.   Here is an example of the hierarchy Telefrag expects:
+``` json
+"Telefrag.Bots": {
+    "bot_id": {
+      "ApiKey": "1234565:qwertyuiopwertyuiortyui"
+    }
+  }
+```
+
+### Properties
+| Property | Type | Description
+|--|--|:--
+| **Connection** | [`BotConnection`](BotConnection) | Access to the bot's connection mechanics
+| **Events** | [`BotEvents`](BotEvents) | Access to all subscribable events
+| **Id** | `string` | Unique ID for this bot;  providing during creation.
+| **Identity** | `User?` | The bot's own identity (once it knows it)
+| **IsActive** | `bool` | Whether or not the bot is active (true) or disposed (false)
+| **Logger** | [`ILogger`](Logging) | Logger associated with this bot
+| **Methods** | [`BotMethods`](BotMethods) | Access to high level method calls
+| **Options** | [`BotOptions`](BotOptions) | Configurable options
+| **Parent** | `IBotParent` | The parent container, if any.
+| **Services** | [`IUnityContainer`](Dependency%20Injection) | DI container scoped to this Bot
+
+
+### Methods
+| Method Signature | Return Type | Description
+|--|--|:--
+| `SendMessage(ISendTarget target, TelegramText text, SendOptions options = default)` | `Task<Message>` | Sends a message (same as `Bot.Methods.SendMessage`)
+| `SendReply(ISendTarget target, IMessage message, TelegramText text, SendOptions options = default)`  | `Task<Message>` | Sends a reply message (same as `Bot.Methods.SendReply`)
+| `Initialize()` | `void` | Initializes the bot;  this is *not* required to be called by the user.   Accessing **Methods** or **Events** implicitly initializes the bot if necessary.  
