@@ -11,7 +11,6 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Extension Methods](Extension%20Methods)
 * [Collections](Collections)
 * [Dependency Injection](Dependency%20Injection)
-* [JSON](JSON)
 * [Locking](Locking)
 * [Logging](Logging)
 * [Plugins](Plugins)
