@@ -8,16 +8,16 @@ Because of this Telefrag offers a strongly-typed mechanism to address text.   Th
 | Parse Mode | Type | C# Usage |
 |--|--|--|
 | Plain text | System.String | `"this text will be treated as plain and thus can safely contain unescaped <.< & other weirdness"` |
-| HTML | Telefrag.HTML | `"This will be <b>bold</b> and <i>italic</i>" as HTML`
-| Markdown | Telefrag.Markdown | `"**hi**" as Markdown`
-| MarkdownV2 | Telefrag.MarkdownV2 | `"*hello*" as MarkdownV2`
+| HTML | Telefrag.HTML | `(HTML)"This will be <b>bold</b> and <i>italic</i>"`
+| Markdown | Telefrag.Markdown | `(Markdown)"**hi**"`
+| MarkdownV2 | Telefrag.MarkdownV2 | `(MarkdownV2)"*hello*"`
 
 Here is an example:
 
 ``` csharp
 public async Task UpdateReceived(Context c, Update u) 
 {
-     u.Message.Reply("<b>Access denied</b>" as HTML);
+     u.Message.Reply("(HTML)<b>Access denied</b>");
      // or
      u.Message.SendMessage((Markdown)"Let's get **freaky**");
 }
