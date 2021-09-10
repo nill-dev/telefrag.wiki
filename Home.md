@@ -20,5 +20,5 @@ Provides basic Bot API interaction
 * [Bot](Bot)
 * [Connection](BotConnection)
 * [Methods](BotMethods)
-* Events
-* Options
+* [Events](BotEvents)
+* [Options](BotOptions)
