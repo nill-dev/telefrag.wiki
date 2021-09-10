@@ -20,6 +20,6 @@ The **BotConnection** class manages the transport component of the Bot and is cr
 |--|--|--|:--|
 | **StartPolling** | None | `Task` | Starts polling
 | **StopPolling** | None | `void` | Cancels polling
-| **Method\<TResponse\>** |  | `TResponse` | Invokes an API call using a `dynamic` object to build the request body's data tree
-| **Method\<TResponse\>** | `string methodName, string data = null, string verb = "GET", bool throwOnError = true, SendFile file = null, int? timeout = null `| `TResponse` | Invokes an API call using raw JSON data
-| **MethodAdvanced\<TResponse\>** | `string methodName, string data = null, string verb = "GET", bool throwOnError = false, SendFile file = null, int? timeout = null` | `TelegramResponse<TResponse>`  | Invokes an API call and preserves the response wrapper, which may contain error messages or other info.
+| **Method\<TResponse\>** | `Action<dynamic> configureData,`<br />`string methodName,`<br />`string verb = "POST",`<br />`bool throwOnError = true,`<br />`SendFile file = null,`<br />`int? timeout = null `| `TResponse` | Invokes an API call using a `dynamic` object to build the request body's data tree
+| **Method\<TResponse\>** | `string methodName,`<br />`string data = null,`<br />`string verb = "GET",`<br />`bool throwOnError = true,`<br />`SendFile file = null,`<br />`int? timeout = null`| `TResponse` | Invokes an API call using raw JSON data
+| **MethodAdvanced\<TResponse\>** | `string methodName,`<br />`string data = null,`<br />`string verb = "GET",`<br />`bool throwOnError = false,`<br />`SendFile file = null,`<br />`int? timeout = null` | `TelegramResponse<TResponse>`  | Invokes an API call and preserves the response wrapper, which may contain error messages or other info.
