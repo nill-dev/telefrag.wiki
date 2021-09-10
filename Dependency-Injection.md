@@ -1,0 +1,34 @@
+Telefrag exposes Dependency Injection containers for use by consumers and producers in the Telefrag ecosystem.
+
+Telefrag uses the [Unity DI container](https://github.com/unitycontainer/unity) because it allows services to be modified and added at runtime;  unlike the Microsoft.DependencyInjection system which builds a `ServiceCollection` into a `ServiceProvider` which is a one-time process and requires a re-instantiation of all services in order for bindings to be added (such as when someone loads a module/plugin after startup), among [many other limitations](https://docs.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines#default-service-container-replacement).
+
+Telefrag can still leverage the Microsoft DI when being plugged into an ASP.NET application and contains extension methods such as `UseTelefrag()` and `AddTelefrag()` to hook into ASP completely independently of the DI containers Telefrag uses and exposes to consumers and producers.   See [ASP.NET](ASP.NET) for more information about hooking up Telefrag with ASP.
+
+### Service Container Tree
+
+* The **root container** is `App.Services` -- anything registered here will be resolvable anywhere (unless overriden at a lower level).   Children of this container are:
+   *  The **context root container** (`App.ContextServices`) 
+   *  The **sender root container**  (`App.SenderServices`) 
+
+And then each sender (bot, client, etc.) and [context](Context) will have a service container that is a child of the respective root container.   Senders that are children of other senders (a `Bot` in a `Fleet`) have their service containers nested respectively.
+
+Examples of services that would be registered to the context root container would be services that are scoped to each event or action, web request, telegram message, etc,  such as a database context instance.
+
+Longer-term or more broadly used services would typically be registered at the  Application level, Sender Root level, or directly on a Bot or Client if the service only applied to that sender.
+
+### Resolving Services
+See the [Unity Documentation](http://unitycontainer.org/articles/introduction.html) for information on resolving and registering services.   Typically you'd access service containers at:
+* `Bot.Services`, `Client.Services`, etc... -- pretty much any `IServiceNode.Services`
+* `Context.Services`
+* `App.`
+``` csharp
+var mailer = Bot.Services.Resolve<SmtpGateway>();
+```
+
+### Registering Services
+Only interface mappings need to be registered with Unity.  Concrete types can be resolved without registration and Unity will attempt to construct your class using a constructor.   If you have complicated creation needs,  register a factory method with `Services.RegisterFactory()`.   You can also register existing instances with `Services.RegisterInstance()` in the event a service object was created outside DI.
+
+``` csharp
+App.Services.RegisterType<ISpellChecker, HipHopSpellChecker>();
+App.Services.RegisterType<ILateNight, ConanLateNight>();
+```
