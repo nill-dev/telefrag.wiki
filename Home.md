@@ -13,7 +13,6 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Dependency Injection](Dependency%20Injection)
 * [Locking](Locking)
 * [Logging](Logging)
-* [Plugins](Plugins)
 
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
