@@ -16,6 +16,7 @@ Provides common functions, features, and services common to all aspects of Teleg
 
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
+* [Introduction and Limitations](Telefrag.Bots)
 * [Bot](Bot)
 * [Connection](BotConnection)
 * [Methods](BotMethods)
