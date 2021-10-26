@@ -2,7 +2,11 @@ Telefrag exposes Dependency Injection containers for use by consumers and produc
 
 Telefrag uses the [Unity DI container](https://github.com/unitycontainer/unity) because it allows services to be modified and added at runtime;  unlike the Microsoft.DependencyInjection system which builds a `ServiceCollection` into a `ServiceProvider` which is a one-time process and requires a re-instantiation of all services in order for bindings to be added (such as when someone loads a module/plugin after startup), among [many other limitations](https://docs.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines#default-service-container-replacement).
 
-Telefrag can still leverage the Microsoft DI when being plugged into an ASP.NET application and contains extension methods such as `UseTelefrag()` and `AddTelefrag()` to hook into ASP completely independently of the DI containers Telefrag uses and exposes to consumers and producers.   See [ASP.NET](ASP.NET) for more information about hooking up Telefrag with ASP.
+### Microsoft DI
+
+Telefrag's internal DI (which is based on UnityContainer) coexists with Microsoft's DI environment if using Telefrag in an ASP.NET environment:
+*  Telefrag contains extension methods such as `UseTelefrag()` and `AddTelefrag()` to hook into the ASP.NET DI and middleware pipeline.
+*  ASP.NET's DI services are registered into Telefrag's DI containers.
 
 ### Service Container Tree
 
