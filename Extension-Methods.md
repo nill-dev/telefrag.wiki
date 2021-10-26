@@ -12,6 +12,12 @@ The `Telefrag` namespace comes with a plethora of extension methods you may find
 |:--|:--|
 | `Enum.Description()` | Gets the value of the `[Description]` attribute;  useful instead of `ToString()` for enums when you have value names that need spaces or special characters.
 
+### Net.IPAddress
+| Method Signature | Description |
+|:--|:--|
+|`IPAddress.IsPrivate()` | Returns `true` if the IP address is private (RFC1918 or loopback for IPv4;  link-local, site-local, or loopback for IPv6)
+|`IPAddress.IsLoopback()` | Returns `true` if the IP address is a loopback address
+
 ### Int
 | Method Signature | Description |
 |:--|:--|
