@@ -14,6 +14,8 @@ Telefrag's internal DI (which is based on UnityContainer) coexists with Microsof
    *  The **context root container** (`App.ContextServices`) 
    *  The **sender root container**  (`App.SenderServices`) 
 
+![DI Container Diagram](containers.png)
+
 And then each sender (bot, client, etc.) and [context](Context) will have a service container that is a child of the respective root container.   Senders that are children of other senders (a `Bot` in a `Fleet`) have their service containers nested respectively.
 
 Examples of services that would be registered to the context root container would be services that are scoped to each event or action, web request, telegram message, etc,  such as a database context instance.
