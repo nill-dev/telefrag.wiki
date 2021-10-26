@@ -8,6 +8,7 @@ Provides basic Bot API interaction
 * [Methods](BotMethods)
 * [Events](BotEvents)
 * [Options](BotOptions)
+* [Webhooks](Webhooks)
 
 ### **Telefrag.Common**
 Provides common functions, features, and services common to all aspects of Telegram (API-agnostic constructs)
