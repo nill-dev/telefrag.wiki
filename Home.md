@@ -12,6 +12,7 @@ Provides basic Bot API interaction
 
 ### **Telefrag.Common**
 Provides common functions, features, and services common to all aspects of Telegram (API-agnostic constructs)
+* [Dependency Injection, Containers, and Components](Dependency%20Injection)
 * [Text](Text)
 * [Context](Context)
 * [Activities](Activities) 
@@ -21,7 +22,6 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [MessageBuilder](MessageBuilder)
 * [Extension Methods](Extension%20Methods)
 * [Collections](Collections)
-* [Dependency Injection](Dependency%20Injection)
 * [Locking](Locking)
 * [LocalIP](LocalIP)
 * [Certificates](Certificates)
