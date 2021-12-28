@@ -4,12 +4,13 @@ The `Activity` property of `Context` can be used to access the current activity,
 
 For example,  let's imagine you are in the middle of executing the Telegram `sendPhoto` method in response to a user on Telegram issuing the `/test` command to your Bot which comes in via a webhook;   your Context stack (and the associated `Activity` property) might look like this: 
 ```
-Context.Component    Context.Activity    Provides Access To ...
-"Root"               null
-"Webhook"            WebhookActivity     HttpContext, Raw inbound JSON
-"Update[TestBot]"    UpdateActivity      Update instance
-"Command[test]"      CommandActivity     Update, Command, CommandEventArgs
-"Method[sendPhoto]"  MethodActivity      MethodName, Verb, Raw outbound JSON, ...
+# Context.Component    Context.Activity    Provides Access To ...
+-----------------------------------------------------------------
+0 "Root"               null
+1 "Webhook"            WebhookActivity     HttpContext, Raw inbound JSON
+2 "Update[TestBot]"    UpdateActivity      Update instance
+3 "Command[test]"      CommandActivity     Update, Command, CommandEventArgs
+4 "Method[sendPhoto]"  MethodActivity      MethodName, Verb, Raw outbound JSON, ...
 ```
 
 ### As additional Metadata
