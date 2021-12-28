@@ -5,14 +5,14 @@ Subscribing to events is easy.   Here are some examples:
 
 **With a separate function**
 ``` csharp
-PollingStarted.Subscribe(pollStartedHandler);
+Bot.Events.PollingStarted.Subscribe(pollStartedHandler);
 
 void pollStartedHandler(Context c, EventArgs e) { ... }
 ```
 
 **With a lambda**
 ``` csharp
-ChatMessage.Subscribe((c, e) => {
+Bot.Events.ChatMessage.Subscribe((c, e) => {
     Log($"{c.From} says {c.Message.TextOrCaption}"); 
 });
 ```
