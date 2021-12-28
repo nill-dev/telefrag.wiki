@@ -15,6 +15,7 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Dependency Injection](Dependency%20Injection)
   * [Containers, Components, and Lifetimes](Container)
   * [The Container Tree](ContainerTree)
+  * [Object Construction and Method Injection](Construction)
 * [Text](Text)
 * [Context](Context)
 * [Activities](Activities) 
