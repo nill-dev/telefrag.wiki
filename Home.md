@@ -1,5 +1,10 @@
 # Telefrag Wiki
 
+### Getting Started
+* [What is Telefrag](Intro)
+* [What Packages do I Include?](Packages)
+* [How do I create a Bot?](BotIntro)
+
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
 * [Introduction and Limitations](Telefrag.Bots)
