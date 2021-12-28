@@ -1,6 +1,6 @@
 **Events** in Telefrag are exposed via the `Telefrag.Event` class,  which provides additional functionality beyond native delegate-based events.
 
-### Subscribing to Events
+## Subscribing to Events
 Subscribing to events is easy.   Here are some examples:
 
 **With a separate function**
@@ -24,16 +24,54 @@ var sub = UpdateReceived.Subscribe(UpdateHandler);
 sub.Unsubscribe(); 
 ```
 
-### Event Handlers
-All event handlers are of the delegate type `EventHandler<TArgs>` where `TArgs` is the subtype of `EventArgs` used for the event in question.   This delegate has the following signature:
+## Event Handlers
+Telefrag supports two types of event handler hookup:
+* **Native handlers** are standard methods with a fixed signature (`Context c, EventArgs e`) and are the most performant event dispatch method,  and can be hooked up using standard C# delegate syntax, inline lambdas, or any other standard method dispatch.
+
+* **Advanced Handlers** are methods with any arbitrary signature that has been hooked up to an event.  When the event is raised, DI will be used to [automatically populate](Construction) the parameters you've written with meaningful references.
+Advanced handlers can be hooked up by referencing the `MethodInfo` object that represents the exact method overload/signature you'd like to subscribe,  but the [Bot Toolkit](Toolkit) automatically hooks up handlers for you based on attributes such as `[Command]` and `[Callback]`.  
+ 
+### Native Handlers
+Native event handlers are of the delegate type `TelefragEventHandler<TArgs>` where `TArgs` is the subtype of `EventArgs` used for the event in question.   This delegate has the following signature:
 ``` csharp
 public delegate EventHandler<TArgs>(Context c, TArgs e);
 ```
-The two items passed in to every event handler are:
+Native handlers can be subscribed using:
+* **`Event.Subscribe(handler)`**
+* **`Event.Subscribe(handler, scope)`**
+
+The two arguments passed directly to every native event handler are:
 * The [Context](Context) object associated with the Event.   This contains references to the sender (Bot or Client), chat, update, message, security parameters, the [Activity](Activities) currently in scope (if any), etc.
+
 * The `e` parameter (which will be `EventArgs` or a subclass of it) feeds you any detailed event-specific information or references to event-specific objects that may be helpful. 
- 
- ### Hooks, and Signalling that an Event was Handled
+
+### Dependency Injected Event Handlers
+Telefrag supports event dispatch to methods of arbitrary signatures using DI registrations to automatically populate the parameters you've requested.
+
+``` csharp
+public class Foo {
+   public void Bar(Bot b, Message m, string _text) {
+       // ...
+   }
+}
+
+var instance = new Foo();
+
+var method = instance.GetType().GetMethod(nameof(Foo.Bar));
+Bot.Events.ChannelPost.Subscribe(method, instance);  
+
+/* OR */
+
+Bot.Events.ChannelPost.Subscribe(instance, 
+                              f => f.Bar(default, default, default));
+                              // The argumens provided in the lambda
+                              // don't matter and are only used to
+                              // select the desired method overload
+            
+```
+
+
+ ## Hooks, and Signalling that an Event was Handled
  Event handlers have access to set the `Handled` property of the `Context` object to true in order to indicate to the object raising the event that you have in some way processed the event.
 
 Normally when an Event is raised, all subscribers to the event are notified (in the order they subscribed),  however some types of events (known canonically as **Hooks**) are raised such that if one event handler "handles" an event (by setting `Handled` to true),  event processing stops and no further handlers are invoked, regardless of active subscriptions.
@@ -48,17 +86,25 @@ Unsubscribing from events can be accomplished a variety of ways:
 * If you have control over the scope object (`IEventScope`) used in your subscriptions,  you can have it return `false` when `IsActive` is queried (though there is no guarantee how soon Telefrag will check this value).
 
 ### Subscription Scope and Lifetime
-When you subscribe to an Event,  the **Subscribe** method takes an optional parameter called **scope**.   Every `EventSubscription` has a specific `IEventScope` object that determines the lifetime and validity of the event subscription.
+When you subscribe to an Event,  the **Subscribe** method takes an optional parameter called **scope**.   Every `EventSubscription` has a specific `ILifetimeScope` object that determines the lifetime and validity of the event subscription.
 
 By default,  the value of `Context.Sender` is used if available, which is typically the [Bot](Bot), [Client](Client), etc. associated with the event,  however neither the `Context.Sender` nor the object owning the `Event` implement `IEventScope` (or are not available),  then a dummy object is used and the subscription will always be valid and active unless explicitly  unsubscribed.
 
 The benefit to scoping event subscriptions to scope owners is that when a Bot or Client is removed, or a module or plugin is unloaded -- corresponding event handlers can be automatically unhooked and resources can be released.
 
-Any object can implement `IEventScope` and be the scope for a subscription;  all it needs is a `bool IsActive` property to tell Telefrag whether or not events hooked up under the auspices of  that object are still valid or not.    Telefrag periodically goes through and removes all event subscriptions scoped to objects no longer active.
+Any object can implement `ILifetimeScope` and be the scope for a subscription;  all it needs is a `bool IsActive` property to tell Telefrag whether or not events hooked up under the auspices of  that object are still valid or not.    Telefrag periodically goes through and removes all event subscriptions scoped to objects no longer active.
 
-### Diagnostic Features
+## Diagnostic Features
+`Event` objects also provide a fair number of diagnostics and statistics that standard .NET delegate events do not:
+* The **FireCount** property tracks how many times the `Event` was raised
+* The **SubscriberCount** and **Subscriptions** properties track subscriptions
+* The **ToString()** method ensures an `Event` is represented by a developer-friendly string in the format:  `{[<event owner type>::<event name>] on <instance ToString() output> (<subscriber count>)}`
 
-### Creating and Raising your own custom Events 
+## Other Features
+* The **Quiet** property on `Event` objects suppresses log messages involving their invocation if set to `true`.
+* The **Subscribed** boolean quickly exposes whether the `Event` has any subscribers or not (so you can avoid allocating an `EventArgs` object if no one is there to receive it).
+
+## Creating and Raising your own custom Events 
 Events can be added to any class that implements `IEventOwner`,  which simply requires a single `Guid` identifier.
 
 1. Create one or more public properties of type `Event` on your class
