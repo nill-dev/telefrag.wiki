@@ -10,7 +10,7 @@ Each time Telefrag dispatches or handles something,  it pushes a `ContextFrame` 
 | Property | Type | Description |
 |--|--|--|
 | **Time** | `DateTime` | The time the frame was pushed onto the Context
-| **User** | `ISecurityPrincipal` | The user, if known, performing the current action, otherwise `null`
+| **User** | `IUser` | The user, if known, performing the current action, otherwise `null`
 | **Component** | `string` | Describes the type of dispatch, such as `"Event"` or `"Update"`
 | **StackTrace** | `string` | The current .NET stacktrace of where the dispatch occurred
 | **Activity** | `Activity` | The current [Activity](Activities), if there is one, otherwise `null`
@@ -23,7 +23,7 @@ public class Context
 {
     public Activity Activity => CurrentFrame.Activity;
     public ISender Sender => CurrentFrame.Sender;
-    public ISecurityPrincipal User => CurrentFrame.User;
+    public IUser User => CurrentFrame.User;
     public string Component => CurrentFrame.Component;
     ...
 }
@@ -34,7 +34,7 @@ Context also provides the following properties:
 | Property | Type | Description |
 |--|--|--|
 | **Time** | `DateTime` | The time the `Context` was created
-| **ContextServices** | `IUnityContainer` | DI services container scoped for the current `Context`
+| **ContextComponents** | `Container` | DI container scoped for the current `Context`
 | **Chat** | `ISendTarget` | If the `Context` is related to a Telegram update, this is reference to the chat associated with that update (if applicable)
 | **Message** | `IMessage` | If the `Context` is related to a Telegram update, this is a reference to the message associated with that update (if applicable)
 
