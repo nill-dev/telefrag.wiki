@@ -1,7 +1,7 @@
 # Telefrag Wiki
 
 ### Getting Started
-* [What is Telefrag](Intro)
+* [What is Telefrag?](Intro)
 * [What Packages do I Include?](Packages)
 * [How do I create a Bot?](BotIntro)
 
