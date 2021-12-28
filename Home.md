@@ -4,6 +4,9 @@
 * [What is Telefrag?](Intro)
 * [What Packages do I Include?](Packages)
 * [How do I create a Bot?](BotIntro)
+   * [Determine Your Design Plan](BotDesign)
+   * [Instantiating Your Bot](CreateBot)
+   * [Integrating with ASP.NET](ASP.NET)
 * [Other Things You Should Know](ShouldKnow)
 
 ### **Telefrag.Bots**
