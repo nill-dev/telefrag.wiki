@@ -4,6 +4,7 @@
 * [What is Telefrag?](Intro)
 * [What Packages do I Include?](Packages)
 * [How do I create a Bot?](BotIntro)
+* [Other Things You Should Know](ShouldKnow)
 
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
