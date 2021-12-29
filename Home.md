@@ -8,6 +8,7 @@
    * [Instantiating Your Bot](Instantiate)
    * [Integrating with ASP.NET](ASP.NET)
 * [Other Things You Should Know](ShouldKnow)
+* [Error Handling](ErrorHandling)
 
 ### **Telefrag.Bots**
 Provides basic Bot API interaction
