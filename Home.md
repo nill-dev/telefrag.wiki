@@ -39,5 +39,11 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [LocalIP](LocalIP)
 * [Certificates](Certificates)
 
+### **Telefrag.Security**
+* [SecurityProvider](SecurityProvider)
+* [SecurityLayer](SecurityLayer)
+* [AccessList and AccessEntry](Access)
+* [Extension Methods](SecurityExtensions)
+
 ### **Telefrag.Clients**
 Not yet started
