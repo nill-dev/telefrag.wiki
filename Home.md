@@ -40,6 +40,7 @@ Provides common functions, features, and services common to all aspects of Teleg
 * [Certificates](Certificates)
 
 ### **Telefrag.Security**
+* [Security Principals and Well-Known Principals](SecurityPrincipal)
 * [SecurityProvider](SecurityProvider)
 * [SecurityLayer](SecurityLayer)
 * [AccessList and AccessEntry](Access)
