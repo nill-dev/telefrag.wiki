@@ -90,19 +90,20 @@ So why are we talking about *constructors* if this is *serialization*?  Because 
 
 Let's say the object's values in C# look like this:
 ```
-Id:    {DECB7AD9-BA65-45A2-BA9A-33D7B8215E6A}
-Name:  "Citrus Fruit"
-Created:  [1/6/2022 12:00 PM UTC]
-Modified: null
-Owner:	Telegram.BotAPI.User 
-	id: 2849209
-	username: "bobbyflay29"
-	first_name: "Bobby"
-	last_name: null
-Admins:	List<IUser>
-	[0]	Telegram.BotAPI.User
-			id:  73930999
-			first_name: "Martha"
+Contoso.ModerationGroup
+	Id:    {DECB7AD9-BA65-45A2-BA9A-33D7B8215E6A}
+	Name:  "Citrus Fruit"
+	Created:  [1/6/2022 12:00 PM UTC]
+	Modified: null
+	Owner:	Telegram.BotAPI.User 
+		id: 2849209
+		username: "bobbyflay29"
+		first_name: "Bobby"
+		last_name: null
+	Admins:	List<IUser>
+		[0]	Telegram.BotAPI.User
+				id:  73930999
+				first_name: "Martha"
 ```
 This would get serialized (at a high level) as
 ```
