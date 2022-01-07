@@ -54,7 +54,7 @@ Here's all it takes to solve all of our problems;   just add this constructor:
         Name = name;
     }
 ```
-The single `[Storage]` attribute solves so many issues:
+The single `[Storage]` attribute used accomplishes several things here:
 
 * It registers this constructor as eligible for use during deserialization
 * It outlines which fields/properties will be included in serialization and the order they will be represented on disk
