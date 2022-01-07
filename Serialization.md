@@ -177,8 +177,7 @@ The constructor needed to rehydrate the object is encoded into the data itself; 
 possible is that the underlying constructors have changed and there is no way to construct an object.
 
 #### Auto vs explicit
-An IPersistent type does not need to define deserialization logic (because that's simply calling the appropriate constructor)
-but it does need to explicitly determine how it composes an object upon serialization.   
+This provides the best of both worlds;  if all of your data members are mutable,  you can simply tag an empty constructor;  if you want to manually handle all of the data -- put the parameters on the constructor and write the code you need.   In most cases,  it will be a combination of both -- as seen above.
 
 #### Backward-compatibility
 Updating types while maintaining backward-compatibility is as simple as adding additional constructors (and optionally making the old ones `private` so they can't be called by coder consumers).   If you are using automatic field mapping you can even just add an additional `[Storage()]` attribute to the same constructor with a different list of fields.   You can also override the constructor ID as well as the name of the type that is used to calculate the CRC/ID of a constructor so that you can change type names in C# without impacting the protocol.
