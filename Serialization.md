@@ -167,30 +167,25 @@ Using the example above here is the logic that Telefrag follows to construct the
 
 ### How this solves the problem statements above: 
 
-**Type Information Preservation**
+#### Type Information Preservation
 The format stores not only the type of each object,  but also the constructor needed to deserialize the object,
 as an ID formed from a hash of its name and required parameters,  so that the framework can detect when an object's schema has
 changed (completely independent of version numbers, ZLayer identifiers, or anything else).
 
-**Construction concerns**
+#### Construction concerns
 The constructor needed to rehydrate the object is encoded into the data itself;  the only (natural) construction failure
 possible is that the underlying constructors have changed and there is no way to construct an object.
 
-**Auto vs explicit**
+#### Auto vs explicit
 An IPersistent type does not need to define deserialization logic (because that's simply calling the appropriate constructor)
 but it does need to explicitly determine how it composes an object upon serialization.   
 
-**Backward-compatibility**
+#### Backward-compatibility
 Updating types while maintaining backward-compatibility is as simple as adding additional constructors (and optionally making the old ones `private` so they can't be called by coder consumers).   If you are using automatic field mapping you can even just add an additional `[Storage()]` attribute to the same constructor with a different list of fields.   You can also override the constructor ID as well as the name of the type that is used to calculate the CRC/ID of a constructor so that you can change type names in C# without impacting the protocol.
 
-**Versatile multi-use**
+#### Versatile multi-use
 This mechanism does not depend on [Attributes] for serialization configuration so each object can take the context of why it's being serialized into account when emitting itself in order to hide or include fields as necessary based on where the data is going
 
-**Dynamic Model**
-This solution doesn't solve the inability for EF Core to cope with a dynamic model;  but then again no serialization solution would.   The solution here is not prescribe that we store Telefrag objects directly in EF.  Rational solutions would be:
-* Have the user use our serialization but store the value themselves in their own EF model
-* Provide a general entity (Artifact) that merely stores a serialized object and some basic metadata
-* Don't use EF
 
 ## Differences with MTProto
 1.  Unlike MTProto, there does not need to be a **schema** communicated via **TL** because Telefrag already knows about all of its currently-supported combinators (because the "client" and "server" are the same codebase).
