@@ -195,7 +195,7 @@ This mechanism allows data to be serialized or deserialized using any number of 
 3.  TL has a syntax for *optional arguments* but in effect it's never actually used in the protocol (and on the wire all arguments are required or inferred).   .NET, however, does have optional parameters in constructors.
 *  Optional parameters to reference values are treated identically to required parameters (and are encoded as `0xFFFFFFFF` if not present)
 * Optional parameters to value types are treated as a `Nullable<T>` which is encoded as either `0xFF` (null) or `0x00` followed by the wrapped object itself.
-* Optional parameters to *nullable value types* are double-wrapped;  with a `0xFF` or `0x00` to indicate if the parameter is present or not;  and if so,  another `0xFF` or `0x00` to indicate if the value or the nullable is null or not (and finally, if not,  the data for the wrapped value follows)
+* Optional parameters to *nullable value types* are double-wrapped;  with a `0xFF` or `0x00` to indicate if the parameter is present or not;  and if so,  another `0xFF` or `0x00` to indicate if the value of the nullable is null or not (and finally, if not,  the data for the wrapped value follows)
 
 ## Implementation
 ### StorageAttribute
