@@ -152,7 +152,7 @@ Using the example above here is the logic that Telefrag follows to construct the
 	* `last_name` is a `string` and the next 4 bytes are `0xFFFFFF` which indicate `null`.
 	* There are no more fields in the storage declaration so the object is done and control returns back to `ModerationGroup`;
 
-6. The next field is `admins:List<IUser>` which is a fundamental type (`List`; the `<IUser>`) lists are stored with their element count first (32-bits) so we pull `0x00000001` -- in other words we only have one element to deserialize.
+6. The next field is `admins:List<IUser>` which is a fundamental type (`List`; the `<IUser>` part is not encoded in the data nor relevant here).  Lists are stored with their element count first (32-bits) so we pull `0x00000001` -- in other words we only have one element to deserialize.
 	* Deserialization continues -- `0x12345678` indicates another `Telegram.BotAPI.User` object -- which consumes all of the data up through and including the `0xFFFFFF` which is the `null` for `Martha`'s `last_name`.
 
 	* Because there are no more elements in the list,  the list is finished and return controls back to `ModerationGroup`. 
