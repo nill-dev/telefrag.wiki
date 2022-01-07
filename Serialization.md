@@ -59,7 +59,7 @@ The single `[Storage]` attribute used accomplishes several things here:
 * It registers this constructor as eligible for use during deserialization
 * It outlines which fields/properties will be included in serialization and the order they will be represented on disk
 * It -- along with the constructor's signature -- outlines which fields are handled specially (`Id` and `Name`) versus automatically hooked up (the rest)
-* Because it is the only `[Storage]` attribute, and there is no explicit `ICustomStorage` implementation,  this constructor (and its associated set of fields/arguments) will be the default used for serialization.
+* Because it is the only `[Storage]` attribute, and there is no explicit `ICustomStorage` implementation,  this constructor (and its associated set of fields/arguments) will be the default used for serialization (yes, for *serialization* -- keep reading).
 
 Ok so what actually is happening here?
 
