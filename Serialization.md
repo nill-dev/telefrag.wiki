@@ -1,3 +1,4 @@
+
 Serialization is a soul-sucking activity and using the industry-standard mechanisms brought us a host of (somewhat expected) problems in Telefrag 1 using JSON (though we'd have the same problems in XML or BSON).
 
 These problems and the solution outlined are confined to representing data as bytes;  we won't get into the details of where those bytes are stored, and when/where/how the framework reads them (presumably from disk).
@@ -59,7 +60,7 @@ The single `[Storage]` attribute used accomplishes several things here:
 * It registers this constructor as eligible for use during deserialization
 * It outlines which fields/properties will be included in serialization and the order they will be represented on disk
 * It -- along with the constructor's signature -- outlines which fields are handled specially (`Id` and `Name`) versus automatically hooked up (the rest)
-* Because it is the only `[Storage]` attribute, and there is no explicit `ICustomStorage` implementation,  this constructor (and its associated set of fields/arguments) will be the default used for serialization (yes, for *serialization* -- keep reading).
+* Because it is the only `[Storage]` attribute, and there is no explicit `ICustomStorage` implementation,  this constructor (and its associated set of fields/arguments) will be the default used for serialization.
 
 Ok so what actually is happening here?
 
@@ -69,6 +70,7 @@ Ok so what actually is happening here?
 * The constructor used for storage can be `private` because other C# code will never call it directly.
 
 **Serialization**
+
 When a the library wishes to store the object:
 1.  If it implements `ICustomStorage`,  control is given to the object (via `Store()`) to serialize itself manually (and the rest of this list is not followed)
 
@@ -114,6 +116,7 @@ On the wire this may be expressed as:
 See *fundamental type serialization* and *object serialization* below for more details on where these bytes came from.
 
 **Deserialization**
+
 Using the example above here is the logic that Telefrag follows to construct the `ModerationGroup` from those bytes:
 
 1. The first 4 bytes are read in which determine which constructor we are going to use to construct the rest of the object;  in this case `0xa1b2c3d4` corresponds to the ID for the `ModerationGroup.ctor(Guid, string)` constructor which has the **storage declaration** of `Id Name Owner Admins [Created]` which indicates the fields this object is comprised of.    Telefrag pre-indexes these fields and their corresponding order and types.  
