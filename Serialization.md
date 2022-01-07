@@ -180,11 +180,10 @@ possible is that the underlying constructors have changed and there is no way to
 This provides the best of both worlds;  if all of your data members are mutable,  you can simply tag an empty constructor;  if you want to manually handle all of the data -- put the parameters on the constructor and write the code you need.   In most cases,  it will be a combination of both -- as seen above.
 
 #### Backward-compatibility
-Updating types while maintaining backward-compatibility is as simple as adding additional constructors (and optionally making the old ones `private` so they can't be called by coder consumers).   If you are using automatic field mapping you can even just add an additional `[Storage()]` attribute to the same constructor with a different list of fields.   You can also override the constructor ID as well as the name of the type that is used to calculate the CRC/ID of a constructor so that you can change type names in C# without impacting the protocol.
+Updating types while maintaining backward-compatibility is as simple as adding additional constructors (and optionally making the old ones `private` so they can't be called by coder consumers).   If you are using automatic field mapping you can even just add an additional `[Storage()]` attribute to the same constructor with a different list of fields.   You can also override the name of the type that is used to calculate the CRC/ID of a constructor so that you can change type names in C# without impacting the protocol.
 
 #### Versatile multi-use
-This mechanism does not depend on [Attributes] for serialization configuration so each object can take the context of why it's being serialized into account when emitting itself in order to hide or include fields as necessary based on where the data is going
-
+This mechanism allows data to be serialized or deserialized using any number of varying constructors and varying amounts of data.   Deserialization occurs using the constructor the data was serialized to use;  and the user initiating serialization can select which constructor meets their needs each time they serialize something. 
 
 ## Differences with MTProto
 1.  Unlike MTProto, there does not need to be a **schema** communicated via **TL** because Telefrag already knows about all of its currently-supported combinators (because the "client" and "server" are the same codebase).
