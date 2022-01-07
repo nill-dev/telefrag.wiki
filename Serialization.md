@@ -163,7 +163,7 @@ Using the example above here is the logic that Telefrag follows to construct the
  
  8. Finally we get to the last field `modified:DateTime?`,  which works the same way, except the steering byte we consume is `0xFF` which indicates the nullable is `null` and there is no value.
 
- 9.  There are no fields so deserialization is done.   The **id** and **name** fields are present in the constructors signature,  so those fields are provided to the constructor as parameters.   The rest of the fields deserialized (**admin**, **owners**, **created**, and **modified**) are set on the appropriate fields or properties via initialization once the constructor finishes.  
+ 9.  There are no fields remaining, so deserialization is done.   The **id** and **name** fields are present in the constructors signature,  so those fields are provided to the constructor as parameters.   The rest of the fields deserialized (**admin**, **owners**, **created**, and **modified**) are set on the appropriate fields or properties via initialization once the constructor finishes.  
 
 ### How this solves the problem statements above: 
 
