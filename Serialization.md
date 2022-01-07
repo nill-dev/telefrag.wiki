@@ -138,7 +138,7 @@ See *fundamental type serialization* and *object serialization* below for more d
 
 Using the example above here is the logic that Telefrag follows to construct the `ModerationGroup` from those bytes:
 
-1. The first 4 bytes are read in which determine which constructor we are going to use to construct the rest of the object;  in this case `0xa1b2c3d4` corresponds to the ID for the `ModerationGroup.ctor(Guid, string)` constructor which has the **storage declaration** of `Id Name Owner Admins [Created]` which indicates the fields this object is comprised of.    Telefrag pre-indexes these fields and their corresponding order and types.  
+1. The first 4 bytes are read in which determine which constructor we are going to use to construct the rest of the object;  in this case `0xa1b2c3d4` corresponds to the ID for the `ModerationGroup.ctor(Guid, string)` constructor which has the **storage declaration** of `Id Name Owner Admins Created Modified` which indicates the fields this object is comprised of.    Telefrag pre-indexes these fields and their corresponding order and types for performance.  
 
 2. The first field required is `id:guid` which Telefrag knows is a 128-bit fundamental type,  which is parsed from the next 16 bytes: `0xd97acbde65baa245ba9a33d7b8215e6a`
 
