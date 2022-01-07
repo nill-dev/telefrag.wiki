@@ -7,7 +7,7 @@ These problems and the solution outlined are confined to representing data as by
 *  **Loss of type information in JSON**;   
     * Standard JSON works in most cases except that deserialization depends on default parameterless constructors,  which interfaces and abstract types do not have.   Additionally adding publicly accessible parameterless constructors to every type is in direct contradiction to the practice of using constructors for dependency-injection.
 
-    * Encoding types into JSON  causes issues where the types, their names, or any of their parent namespaces change;  encoding the full name of each type destroys backward compatibility (requires the same version and  of assembly);  encoding the base name of the type creates issues when types change in incompatible ways.
+    * Encoding types into JSON  causes issues where the types, their names, or any of their parent namespaces change;  encoding the full name of each type destroys backward compatibility (requires the same version and culture, and possibly public key of the assembly);  encoding the base name of the type creates issues when types change in incompatible ways.
 
 * **Construction concerns:** Users had to create classes with our choice of JSON serializer in mind;  requiring them to include Netwonsoft in their project (even if they didn't use it) just so they could [JsonIgnore] the bits they didn't want us saving.   Worse yet,  if they used interfaces or abstract types (or types without a trivial constructor),  they'd have to create a JsonConstructor;  totally ruining the magic.
 
