@@ -1,4 +1,4 @@
-Serialization is a soul-sucking activity and using the industry-standard mechanisms brought us a host of (somewhat expected) problems in Telefrag 1 using a combination JSON (though we'd have the same problems in XML or BSON).
+Serialization is a soul-sucking activity and using the industry-standard mechanisms brought us a host of (somewhat expected) problems in Telefrag 1 using JSON (though we'd have the same problems in XML or BSON).
 
 These problems and the solution outlined are confined to representing data as bytes;  we won't get into the details of where those bytes are stored, and when/where/how the framework reads them (presumably from disk).
 
