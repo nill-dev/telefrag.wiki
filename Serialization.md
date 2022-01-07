@@ -107,7 +107,7 @@ Contoso.ModerationGroup
 ```
 This would get serialized (at a high level) as
 ```
-(ModerationGroup#a1b2c3d4 (Guid {DECB7AD9-BA65-45A2-BA9A-33D7B8215E6A}) (string "Citrus Fruit") (Telegram.BotAPI.User#12345678 (long 2849209) (string "bobblyflay29") (string "Bobby") (null)) (List<IUser> (Telegram.BotAPI.User#12345678 (long 73930999) (null) (string "Martha") (null)) (Datetime? (DateTime [1/6/2022 12:00 PM UTC])) (DateTime? (null))
+(ModerationGroup#a1b2c3d4 (Guid {DECB7AD9-BA65-45A2-BA9A-33D7B8215E6A}) (string "Citrus Fruit") (Telegram.BotAPI.User#12345678 (long 2849209) (string "bobblyflay29") (string "Bobby") (string null)) (List<IUser> (Telegram.BotAPI.User#12345678 (long 73930999) (string null) (string "Martha") (string null)) (Datetime? (DateTime [1/6/2022 12:00 PM UTC])) (DateTime? null)
 ```
 On the wire this may be expressed as:
 ```
