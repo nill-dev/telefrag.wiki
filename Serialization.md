@@ -129,8 +129,8 @@ This would get serialized (at a high level) as
 ```
 On the wire this may be expressed as:
 ```
-0xa1b2c3d4 0xd97acbde65baa245ba9a33d7b8215e6a 0x00000018 "Citrus Fruit" 0x12345678 0x00000000002B79B9 0x00000018 "bobbyflay29" 0x0000000A "Bobby" 0xFFFFFFFF 0x00000001 0x12345678 0x00000000046818F7 0xFFFFFFFF 0x0000000C "Martha" 0xFFFFFFFF 0x00
-0x08D9D15B03771200 0xFF
+0xa1b2c3d4 0xd97acbde65baa245ba9a33d7b8215e6a 0x00000018 "Citrus Fruit" 0x12345678 0x00000000002B79B9 0x00000018 "bobbyflay29" 0x0000000A "Bobby" 0xFFFFFFFF 0x00000001 0x12345678 0x00000000046818F7 0xFFFFFFFF 0x0000000C "Martha" 0xFFFFFFFF 0x915c2acb
+0x08D9D15B03771200 0xFFFFFFFF
 ```
 See *fundamental type serialization* and *object serialization* below for more details on where these bytes came from.
 
@@ -157,11 +157,11 @@ Using the example above here is the logic that Telefrag follows to construct the
 
 	* Because there are no more elements in the list,  the list is finished and control returns back to `ModerationGroup`. 
 
-7. The next field is `created:DateTime?` -- as a **nullable value type**,  one byte is used to indicate whether a value is present or not;  so byte `0x00` is read -- which indicates there **is** a value;   
+7. The next field is `created:DateTime?` -- as a **nullable value type**,  which is **boxed** -- the value serialized is either null (`0xFFFFFFFF`) or the constructor for the value contained (e.g. the constructor for  the `System.DateTime` primitive),  which is `0x915c2acb` (the CRC32 of the string "`system.datetime`").
  
    * Because the `DateTime?` (actually `Nullable<DateTime>`) has a value,  the inner type (`DateTime`) is now expected -- which is a 64-bit number of ticks (`0x08D9D15B03771200`).
  
- 8. Finally we get to the last field `modified:DateTime?`,  which works the same way, except the steering byte we consume is `0xFF` which indicates the nullable is `null` and there is no value.
+ 8. Finally we get to the last field `modified:DateTime?`,  which works the same way, except the 32-bit constructor we consume is  `0xFFFFFFFF` which indicates the nullable is `null` and there is no value.
 
  9.  There are no fields remaining, so deserialization is done.   The **id** and **name** fields are present in the constructors signature,  so those fields are provided to the constructor as parameters.   The rest of the fields deserialized (**admin**, **owners**, **created**, and **modified**) are set on the appropriate fields or properties via initialization once the constructor finishes.  
 
@@ -189,13 +189,17 @@ This mechanism allows data to be serialized or deserialized using any number of 
 1.  Unlike MTProto, there does not need to be a **schema** communicated via **TL** because Telefrag already knows about all of its currently-supported combinators (because the "client" and "server" are the same codebase).
 
 2. Telegram does not have the concept of `null` (for good reason,  but alas we must support it).   
-   * `null` used in `string` arguments are encoded as a string with a length of `0xFFFFFFFF`
+    * Primitive types that are nullable (`string` and `byte[]`) serialize `null` as a length of `0xFFFFFFFF`
    * `null` used in arguments accepting objects are encoded as constructor `0xFFFFFFFF`
+   * Nullable value types (e.g. `Nullable<T>`) are always **boxed**:
+	   * If the nullable has no value `0xFFFFFFFF` is encoded
+	   * If the nullable has a value the constructor ID of the primitive (or composite) value is encoded
 
-3.  TL has a syntax for *optional arguments* but in effect it's never actually used in the protocol (and on the wire all arguments are required or inferred).   .NET, however, does have optional parameters in constructors.
-*  Optional parameters to reference values are treated identically to required parameters (and are encoded as `0xFFFFFFFF` if not present)
-* Optional parameters to value types are treated as a `Nullable<T>` which is encoded as either `0xFF` (null) or `0x00` followed by the wrapped object itself.
-* Optional parameters to *nullable value types* are double-wrapped;  with a `0xFF` or `0x00` to indicate if the parameter is present or not;  and if so,  another `0xFF` or `0x00` to indicate if the value of the nullable is null or not (and finally, if not,  the data for the wrapped value follows)
+3.  TL has a syntax for *optional arguments* but in effect it's never actually used in the protocol (and on the wire all arguments are required or inferred).   .NET, however, does have optional parameters in constructors,  but in Telefrag they are always encoded.  
+
+4. Telefrag always stores lengths (of strings or byte arrays) as unsigned 32-bit numbers,  rather than the variable-size length field MTProto uses for efficiency with small strings.   This is because the field needs to double as the `null` sentinel (`0xFFFFFFFF`) which -- for polymorphic reasons between boxed nullable primitives and normal objects -- should be the same size as the combinator ID/CRC.
+
+6.  The type argument for the `List<T>` primitive is not encoded and is inferred from the property/field type;  if the element type cannot be inferred (because, for example, the property/field is for an interface such as `IEnumerable<T>`),  then the  concrete type of the first element deserialized from the list is used to construct the list;  if the list is empty,  deserialization returns `null` (e.g. no list rather than an empty list).   If you are storing lists in a property that uses a base type or interface,  be sure to expect the list to be deserialized to `null` if it contained no elements.
 
 ## Implementation
 ### StorageAttribute
