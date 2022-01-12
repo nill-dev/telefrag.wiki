@@ -77,7 +77,7 @@ When a the library wishes to store the object:
 2. A `[Storage]` constructor is selected for serialization -- if there are more than one,  the first one with `DefaultStorage` set to `true` is used.
  
 4. The list of fields in the `FieldLayout` of the `[Storage]` attribute (e.g. `Id Name Owner Admins Created Modified`) is used to determine which fields will be included, and in what order on disk.
-5. Telefrag automatically obtains the values of the attributes and recursively stores them using the same steps;  if an object can't be serialized (because its not a fundamental type, and has no constructors with a `[Storage]` attribute), a `SerializationException` is thrown.
+5. Telefrag automatically obtains the values of the attributes and recursively stores them using the same steps;  if an object can't be serialized (because its not a primitive type, and has no constructors with a `[Storage]` attribute), a `SerializationException` is thrown.
 6. Each object serialized emits 4 bytes which correspond to the ID/CRC of the constructor selected (automatically determined when the constructor is registered), followed by the serialized values of the fields (in the order specified in the declaration).
 
 Thus the `[Storage("Id Name Owner Admins Created Modified")]` declaration is equivalent to the TL declaration:
@@ -132,7 +132,7 @@ On the wire this may be expressed as:
 0xa1b2c3d4 0xd97acbde65baa245ba9a33d7b8215e6a 0x00000018 "Citrus Fruit" 0x12345678 0x00000000002B79B9 0x00000018 "bobbyflay29" 0x0000000A "Bobby" 0xFFFFFFFF 0x00000001 0x12345678 0x00000000046818F7 0xFFFFFFFF 0x0000000C "Martha" 0xFFFFFFFF 0x915c2acb
 0x08D9D15B03771200 0xFFFFFFFF
 ```
-See *fundamental type serialization* and *object serialization* below for more details on where these bytes came from.
+See *primitive types* and *object serialization* below for more details on where these bytes came from.
 
 **Deserialization**
 
@@ -140,11 +140,11 @@ Using the example above here is the logic that Telefrag follows to construct the
 
 1. The first 4 bytes are read in which determine which constructor we are going to use to construct the rest of the object;  in this case `0xa1b2c3d4` corresponds to the ID for the `ModerationGroup.ctor(Guid, string)` constructor which has the **storage declaration** of `Id Name Owner Admins Created Modified` which indicates the fields this object is comprised of.    Telefrag pre-indexes these fields and their corresponding order and types for performance.  
 
-2. The first field required is `id:guid` which Telefrag knows is a 128-bit fundamental type,  which is parsed from the next 16 bytes: `0xd97acbde65baa245ba9a33d7b8215e6a`
+2. The first field required is `id:guid` which Telefrag knows is a 128-bit primitive type,  which is parsed from the next 16 bytes: `0xd97acbde65baa245ba9a33d7b8215e6a`
 
 3. The next field is `name:string` which is a string;  strings are represented by their 32-bit length (`0x00000018`, 24 bytes, 12 chars) followed by the UTF-16 contents of the string "`Citrus Fruit`".  
 
-4. Next up is an object reference,  `owner:IUser`.   It doesn't matter that the type of the parameter is an interface (or abstract base),  because all non-fundamental types are represented first with their 32-bit ID;  so we look at the next 4 bytes and pull `0x12345678` -- which is the ID for `Telegram.BotAPI.User.ctor(long, string, string, string)` with a hypothetical storage declaration of `"id username first_name last_name"` 
+4. Next up is an object reference,  `owner:IUser`.   It doesn't matter that the type of the parameter is an interface (or abstract base),  because all non-primitive types are represented first with their 32-bit ID;  so we look at the next 4 bytes and pull `0x12345678` -- which is the ID for `Telegram.BotAPI.User.ctor(long, string, string, string)` with a hypothetical storage declaration of `"id username first_name last_name"` 
 5. The same algorithm we've been using (from step 1 through now) occurs resursively:
 	* `id` is `long` which eats up 8 bytes,  `0x00000000002B79B9`
 	* `username` is a `string` which eats up the length `0x00000018` and thus the following 24 unicode bytes of `"bobbyflay29"`
@@ -152,7 +152,7 @@ Using the example above here is the logic that Telefrag follows to construct the
 	* `last_name` is a `string` and the next 4 bytes are `0xFFFFFF` which indicate `null`.
 	* There are no more fields in the storage declaration so the object is done and control returns back to `ModerationGroup`;
 
-6. The next field is `admins:List<IUser>` which is a fundamental type (`List`; the `<IUser>` part is not encoded in the data nor relevant here).  Lists are stored with their element count first (32-bits) so we pull `0x00000001` -- in other words we only have one element to deserialize.
+6. The next field is `admins:List<IUser>` which is a primitive type (`List`; the `<IUser>` part is not encoded in the data nor relevant here).  Lists are stored with their element count first (32-bits) so we pull `0x00000001` -- in other words we only have one element to deserialize.
 	* Deserialization continues -- `0x12345678` indicates another `Telegram.BotAPI.User` object -- which consumes all of the data up through and including the `0xFFFFFF` which is the `null` for `Martha`'s `last_name`.
 
 	* Because there are no more elements in the list,  the list is finished and control returns back to `ModerationGroup`. 
@@ -271,12 +271,30 @@ You can deserialize with:
 * `StorageManager.Deserialize(buffer, index)`
 * `StorageManager.Deserialize(byte[], index)`
 
+### Primitive Types
+
+| .NET Type | CRC | Declaration | Encoded As
+|--|--|--|--
+| `bool` | 0x24bdc5b3 | `system.boolean#24bdc5b3  = Boolean` | `0x00` (true)<br />`0xFF` (false)
+| `byte[]` | 0x75d9b098 | `system.byte[]#75d9b098  = Byte[]` | Length (UInt32) then the contents of the array written directly
+| `char` | 0x1de1fa39 | `system.char#1de1fa39  = Char` | UTF-16 representation of character
+| `DateTime` | 0x881af136 | `system.dateTime#881af136  = DateTime` | `DateTime.ToBinary()` (UInt64)
+| `DateTimeOffset` | 0xfb003084 | `system.dateTimeOffset#fb003084  = DateTimeOffset` | UInt64 (`DateTime`), UInt16 (`Offset.Minutes`)
+| `double` | 0x558a3ac3 | `system.double#558a3ac3  = Double` | written directly 
+| `Guid` | 0x589937d4 | `system.guid#589937d4  = Guid` | `Guid.ToByteArray()`
+| `int` | 0xf6c440f8 | `system.int32#f6c440f8  = Int32` | written directly 
+| `List<T>` | 0xf57bb200 | `system.collections.iList#f57bb200  = IList` | Element count (UInt32), then the boxed serialization of each element
+ | `long` | 0xa6552595 | `system.int64#a6552595  = Int64` | written directly 
+ | `short` | 0x912c5192 | `system.int16#912c5192  = Int16` | written directly
+ | `string` | 0xca718726 | `system.string#ca718726  = String` | Length in bytes (UInt32), then the UTF-8 encoding of the string
+ | `uint` | 0xb222426a | `system.uInt32#b222426a  = UInt32` | written directly
+
 ### Failures and Exceptions
 **Registration**
 * Multiple combinators are defined for the same type with the same field list, and same `ExtraSalt` value
 * Multiple constructors are defined which have colliding CRC values
 * A field in the combinator's field list was found neither in the constructor parameter list nor as a property or field on the Type itself
-* A field references a Type that is not serializable (because it's neither a fundamental type, nor has any storage constructors)
+* A field references a Type that is not serializable (because it's neither a primitive  type, nor has any storage constructors)
 
 **Serialization**
 * An object in the graph is of an unserializable type
