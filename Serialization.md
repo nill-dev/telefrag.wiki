@@ -283,11 +283,13 @@ You can deserialize with:
 | `double` | 0x558a3ac3 | `system.double#558a3ac3  = Double` | written directly 
 | `Guid` | 0x589937d4 | `system.guid#589937d4  = Guid` | `Guid.ToByteArray()`
 | `int` | 0xf6c440f8 | `system.int32#f6c440f8  = Int32` | written directly 
-| `List<T>` | 0xf57bb200 | `system.collections.iList#f57bb200  = IList` | Element count (UInt32), then the boxed serialization of each element
+| `List<T>` ** | 0xf57bb200 | `system.collections.iList#f57bb200  = IList` | Element count (UInt32), then the boxed serialization of each element
  | `long` | 0xa6552595 | `system.int64#a6552595  = Int64` | written directly 
  | `short` | 0x912c5192 | `system.int16#912c5192  = Int16` | written directly
  | `string` | 0xca718726 | `system.string#ca718726  = String` | Length in bytes (UInt32), then the UTF-8 encoding of the string
  | `uint` | 0xb222426a | `system.uInt32#b222426a  = UInt32` | written directly
+
+\*\* **Note**:  `List<T>` is serialized as `IList`,  and upon deserialization, a `List<T>` is constructed.  See **note 6** under the **Differences with MTProto** section.
 
 ### Failures and Exceptions
 **Registration**
