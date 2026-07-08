@@ -62,6 +62,36 @@ You can stop polling if needed using `Bot.Connection.StopPolling()`.
 
 **Note:** Despite the `StartPolling()` method being `async` and awaitable;  its `Task` completes as soon as polling is started successfully and control is returned to your app while polling occurs in the background.   The reason the method is `async` is because it may need to trigger a call to Telegram to remove any existing webhooks and the polling does not actually begin until that API call has completed.
 
+### Instantiating a Bot
+#### Constructing Bots
+There are several ways to construct bots, choose the method that is easiest based on your needs:
+* You can just use `new` with any of the constructors listed below.
+   * The bot's identity and key can be stored in Configuration
+   * The bot's identity and key can be supplied directly
+* You can use Microsoft's DI container if you are configuring a ServiceCollection as part of your application startup
+   * Use the **AddTelefrag** extension method to configure Telefrag with the application
+   * Use the **AddBot** extension method(s) to configure your Bot(s)
+* You can have a parent bot (whether it's a "bot master" in Botfather or not) create child bots as necessary (in Telefrag) -- as long as it can supply the key -- using **AddChildBot**.  This allows it to inherit components registered to the parent bot.
+
+#### Constructors
+| Method Signature | Remarks
+|--|:--
+|`Bot(string id)` | Creates a Bot
+|`Bot(string id, IBotParent parent)` | Creates a Bot within a specific parent container
+|`Bot(string id, string apiKey, IBotParent parent)` | Creates a Bot and sets the ApiKey (`Bot.Options.ApiKey`)
+|`Bot(string id, BotOptions options, IBotParent parent)` | Creates a Bot and uses the supplied `BotOptions` (which includes API Key)
+|`Bot(string id, IConfiguration config)` | Creates a Bot and attempts to read the options from the `IConfiguration` provided.   
+
+#### Constructing a Bot using IConfiguration
+You can store the values for the settings in `BotOptions` in a any configuration store that implements  `IConfiguration`, such as **appsettings.json**.   Here is an example of the hierarchy Telefrag expects:
+``` json
+"Telefrag.Bots": {
+    "bot_id": {
+      "ApiKey": "1234565:qwertyuiopwertyuiortyui"
+    }
+  }
+```
+
 ### Calling API Methods
 #### High Level
 You can call any of the native [Telegram Bot API methods](https://core.telegram.org/bots/api) by accessing their C# equivilant functions inside `Bot.Methods`.
@@ -91,24 +121,7 @@ void Handler(Context c, BotIdentityObtainedEventArgs e)
     Console.WriteLine($"My bot's ID is:  {e.Identity.id}");
 }
 ```
-### Constructors
-| Method Signature | Remarks
-|--|:--
-|`Bot(string id)` | Creates a Bot
-|`Bot(string id, IBotParent parent)` | Creates a Bot within a specific parent container
-|`Bot(string id, string apiKey, IBotParent parent)` | Creates a Bot and sets the ApiKey (`Bot.Options.ApiKey`)
-|`Bot(string id, BotOptions options, IBotParent parent)` | Creates a Bot and uses the supplied `BotOptions` (which includes API Key)
-|`Bot(string id, IConfiguration config)` | Creates a Bot and attempts to read the options from the `IConfiguration` provided.   
 
-#### Constructing a Bot using IConfiguration
-You can store the values for the settings in `BotOptions` in a any configuration store that implements  `IConfiguration`, such as **appsettings.json**.   Here is an example of the hierarchy Telefrag expects:
-``` json
-"Telefrag.Bots": {
-    "bot_id": {
-      "ApiKey": "1234565:qwertyuiopwertyuiortyui"
-    }
-  }
-```
 
 ### Properties
 | Property | Type | Description
