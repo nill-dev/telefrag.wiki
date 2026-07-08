@@ -21,6 +21,19 @@ What is happening is that the `SecurityExtensions.AssertSecurity(this Context)` 
 
 If an `UnauthorizedAccessException` is thrown, this will not break your bot or make your webhook unhealthy because this exception (and many others) are caught by Telefrag and returned to the user as a failure message.  You can configure this in `Toolkit.Settings.UserAccessDeniedHandling` for access denied errors (and `UserErrorHandling` for all other errors).
 
+## Permissions
+**Permission** is an enum that contains well-known values used to make access decisions. 
+
+| Value | Name | Description |
+|--|--|--|
+| 0x1 | Use | Use, invoke, execute the object
+| 0x2 | Read | Arbitrarily read any readable properties from the object
+| 0x4 | Modify | Arbitrarily write any public writable properties to the object
+| 0x80 | ChangeAccess | Ability to modify the object's access list or other security parameters
+| 0xFF | FullControl | All permissions
+
+Granting a user access to an object does not necessarily provide any mechanism with which to enact changes or query the object unless you are running the [[UtilityBot]] which provides access to authorized users via Telegram to read, modify, and execute objects, privileges withstanding.
+
 ## Extending Telefrag's Security
 Telefrag's core works only with interfaces that describe as little as possible leaving as much room for extensibility as possible.
 Start out by implementing `ISecurityProvider` and the rest should follow by way of dependency requirements;
@@ -40,13 +53,3 @@ This interface design allows for future access entries that can match using arbi
 
 **AccessList** has a property `SecurityMode` which allows you to set whether evaluation defaults to `allow` or `deny` when there are no matching entries.   Default is `deny` (as in Windows and most other security environments).
 
-## Permissions
-**Permission** is an enum that contains well-known values used to make access decisions. 
-
-| Value | Name | Description |
-|--|--|--|
-| 0x1 | Use | Use, invoke, execute the object
-| 0x2 | Read | Arbitrarily read any readable properties from the object
-| 0x4 | Modify | Arbitrarily write any public writable properties to the object
-| 0x80 | ChangeAccess | Ability to modify the object's access list or other security parameters
-| 0xFF | FullControl | All permissions
