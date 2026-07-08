@@ -11,15 +11,13 @@ var ace = bot.Security[WeatherCommand].AccessList.AddUser(bobs_id, Permission.Us
 ace.Comment = "Abuse";
 ace.Expires = DateTime.UtcNow.AddDays(1);
 ```
-Looks pretty simple, right?   What's happening here is that `bot.Security[WeatherCommand]` is firstly resolving the `ISecurityProvider` for `bot` and then using it to get the `ISecurityAccesor` for the `WeatherCommand` object;  this is called the **security accessor**. 
-
-The security accessor is used to provide convenient access to security operations such as updating the object's access list.
+Looks pretty simple, right?   What's happening here is that `bot.Security[WeatherCommand]` is firstly resolving the security provider for `bot` and then using it to get an object called the **security accessor** (`ISecurityAccessor`) for the `WeatherCommand` object;  the security accessor is used to provide convenient access to security operations such as updating the object's access list.
 
 The `AddUser()` method created an `AccessEntry` for `bobs_id` (which was later returned as local variable `ace`) prior to adding it to `AccessList`,  which is the access list for the `WeatherCommand` object within the scope of `bot`. 
 
 When Bob goes to use the `/weather` command, the [Toolkit's](Toolkit) [Command](Commands) object will call `Context.AssertSecurity(command, Permission.Use)` which will either do nothing (most users) or throw an **`UnauthorizedAccessException`** (in the case of Bob).    
 
-What is happening is that the `SecurityExtensions.AssertSecurity(this Context)` extension method is resolving the `ISecurityProvider` for `Context.Sender` (e.g. the Bot) and invoking its `AssertSecurity(item, permission, type)` method,  which in turn  looks up the `IAccessList` for `item` (the command object) and calls *its* `AssertSecurity` method,  which walks the access control list, evaluating each entry.
+What is happening is that the `SecurityExtensions.AssertSecurity(this Context)` extension method is resolving the security provider for `Context.Sender` (e.g. the Bot) and invoking its `AssertSecurity(item, permission, type)` method,  which in turn looks up the access list for `item` (the command object) and calls *its* `AssertSecurity` method,  which walks the access control list, evaluating each entry.
 
 If an `UnauthorizedAccessException` is thrown, this will not break your bot or make your webhook unhealthy because this exception (and many others) are caught by Telefrag and returned to the user as a failure message.  You can configure this in `Toolkit.Settings.UserAccessDeniedHandling` for access denied errors (and `UserErrorHandling` for all other errors).
 
