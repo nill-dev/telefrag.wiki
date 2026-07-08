@@ -21,6 +21,8 @@ When Bob goes to use the `/weather` command, the [Toolkit's](Toolkit) [Command](
 
 What is happening is that the `SecurityExtensions.AssertSecurity(this Context)` extension method is resolving the `ISecurityProvider` for `Context.Sender` (e.g. the Bot) and invoking its `AssertSecurity(item, permission, type)` method,  which in turn  looks up the `IAccessList` for `item` (the command object) and calls *its* `AssertSecurity` method,  which walks the access control list, evaluating each entry.
 
+If an `UnauthorizedAccessException` is thrown, this will not break your bot or make your webhook unhealthy because this exception (and many others) are caught by Telefrag and returned to the user as a failure message.  You can configure this in `Toolkit.Settings.UserAccessDeniedHandling` for access denied errors (and `UserErrorHandling` for all other errors).
+
 ## IAccessList and IAccessEntry
 Telefrag's core works only with interfaces that describe as little as possible leaving as much room for extensibility as possible.
 
