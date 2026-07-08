@@ -23,7 +23,9 @@ If an `UnauthorizedAccessException` is thrown, this will not break your bot or m
 
 ## Extending Telefrag's Security
 Telefrag's core works only with interfaces that describe as little as possible leaving as much room for extensibility as possible.
+Start out by implementing `ISecurityProvider` and the rest should follow by way of dependency requirements;
 
+* **ISecurityProvider** is the root of security customization, the implementation is used to provide Telefrag with your access lists and authorization evaluation functions.  Each sender (e.g. Bot) can only have one security provider, but you can write one which easily encapsulates the default implementation.  A Bot's security provider is configured in its `BotPrecursor` structure or during instantiation.
 * **IAccessList** just needs to be an `IEnumerable<IAccessEntry>` and an `IList<AccessEntry>` with one method:
    * **Clean()** - Called by the security provider when the list should purge expired or invalid entries.
 * **IAccessEntry** ties a **Permission** and **ISecurityPrincipal** together,   but it doesn't prescribe how.   It only needs to implement some feeler methods:
