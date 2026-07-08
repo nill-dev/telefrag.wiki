@@ -21,11 +21,11 @@ What is happening is that the `SecurityExtensions.AssertSecurity(this Context)` 
 
 If an `UnauthorizedAccessException` is thrown, this will not break your bot or make your webhook unhealthy because this exception (and many others) are caught by Telefrag and returned to the user as a failure message.  You can configure this in `Toolkit.Settings.UserAccessDeniedHandling` for access denied errors (and `UserErrorHandling` for all other errors).
 
-## IAccessList and IAccessEntry
+## Extending Telefrag's Security
 Telefrag's core works only with interfaces that describe as little as possible leaving as much room for extensibility as possible.
 
-* **IAccessList** just needs to be an `IEnumerable<IAccessEntry>` and an `IList<AccessEntry>` with a single `Clean()` method which is called by the security provider when the list should purge expired or invalid entries.
-
+* **IAccessList** just needs to be an `IEnumerable<IAccessEntry>` and an `IList<AccessEntry>` with one method:
+   * **Clean()** - Called by the security provider when the list should purge expired or invalid entries.
 * **IAccessEntry** ties a **Permission** and **ISecurityPrincipal** together,   but it doesn't prescribe how.   It only needs to implement some feeler methods:
    *  **IsExpired** - Is the entry expired (and thus no longer evaluated against)?
    * **IsDeny** - Does the entry deny access?
